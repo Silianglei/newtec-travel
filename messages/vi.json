@@ -281,8 +281,6 @@
     "openLabel": "Xem hành trình {name}",
     "back": "Tất cả hành trình",
     "request": "Đăng ký tour này",
-    "journeyEyebrow": "Hành trình",
-    "journeyTitle": "Mười bốn ngày, thong thả",
     "dayLabel": "Ngày {day}",
     "starsLabel": "{count, plural, =4 {Bốn sao} =5 {Năm sao} other {# sao}}",
     "close": "Đóng",
@@ -340,10 +338,20 @@
       ],
       "included": "<hl>Vé máy bay khứ hồi</hl> từ San Francisco và <hl>mọi chặng bay trong Việt Nam</hl>. <hl>Mười một đêm</hl> ở khách sạn bốn và năm sao, trong đó một đêm trên <hl>du thuyền Vịnh Hạ Long</hl>. <hl>Mọi chuyến xe đưa đón</hl>, <hl>mọi bữa ăn</hl>, <hl>mọi chuyến tham quan có hướng dẫn và vé vào cửa</hl>, cùng <hl>visa Việt Nam</hl> của anh chị.",
       "includedCloser": "Không phải tự đặt gì, không phải cộng thêm gì. Anh chị chỉ việc tận hưởng Việt Nam, đẹp đẽ và thoải mái.",
+      "journeyEyebrow": "Điểm đến hàng đầu Việt Nam",
+      "journeyTitle": "Trải nghiệm sang trọng khó quên",
+      "journeySubtitle": "Tận hưởng chuyến đi cao cấp",
+      "route": "TP. Hồ Chí Minh – Phú Quốc – Hà Nội – Ninh Bình – Hạ Long – Hội An – Đà Nẵng",
       "chapters": {
         "phuQuoc": {
           "name": "Phú Quốc",
           "mood": "Thị trấn hoàng hôn, những vịnh nhỏ yên bình và cáp treo vượt biển.",
+          "highlights": [
+            {
+              "title": "Đi cano ngắm đảo Phú Quốc",
+              "lines": ["Đi cano khám phá các đảo quanh Phú Quốc", "Ngắm cảnh đảo tuyệt đẹp"]
+            }
+          ],
           "stay": "Wyndham Garden Grandworld",
           "days": [
             {
@@ -367,6 +375,12 @@
         "hanoi": {
           "name": "Hà Nội",
           "mood": "Nghìn năm lịch sử, thong thả trên chiếc xích lô.",
+          "highlights": [
+            {
+              "title": "Xích lô truyền thống Việt Nam",
+              "lines": ["Dạo phố về đêm bằng xích lô", "Trải nghiệm khó quên ngay trên ghế xích lô"]
+            }
+          ],
           "stay": "May De Ville Corner Hotel",
           "days": [
             {
@@ -378,6 +392,15 @@
         "ninhBinh": {
           "name": "Ninh Bình",
           "mood": "Núi đá vôi soi bóng trên mặt nước tĩnh lặng.",
+          "highlights": [
+            {
+              "title": "Đi thuyền Tràng An",
+              "lines": [
+                "Ngồi thuyền ngắm cảnh trên dòng nước xanh ngọc",
+                "Khám phá hang động và núi non hùng vĩ"
+              ]
+            }
+          ],
           "stay": "The Reed Ninh Bình",
           "days": [
             {
@@ -389,6 +412,15 @@
         "haLong": {
           "name": "Vịnh Hạ Long",
           "mood": "Một đêm trên vịnh, giữa hai nghìn hòn đảo.",
+          "highlights": [
+            {
+              "title": "Du thuyền Vịnh Hạ Long",
+              "lines": [
+                "Một đêm khó quên trên du thuyền năm sao Ambassador",
+                "Bữa tối lãng mạn và buổi tối yên bình trên vịnh"
+              ]
+            }
+          ],
           "stay": "Du thuyền Ambassador",
           "days": [
             {
@@ -404,6 +436,23 @@
         "hoiAn": {
           "name": "Hội An",
           "mood": "Ánh đèn lồng trên sông, phố cổ như dừng lại theo thời gian.",
+          "highlights": [
+            {
+              "title": "Thuyền thúng rừng dừa Cẩm Thanh",
+              "lines": [
+                "Len lỏi qua rừng dừa nước thơ mộng",
+                "Vui nhộn trên chiếc thuyền thúng tròn truyền thống"
+              ]
+            },
+            {
+              "title": "Đà Nẵng và Phố cổ Hội An",
+              "lines": [
+                "Khám phá hang động và ngắm toàn cảnh Ngũ Hành Sơn",
+                "Dạo bước trên những con phố lung linh đèn lồng Hội An",
+                "Thưởng thức ẩm thực đường phố và cảnh đêm bên sông"
+              ]
+            }
+          ],
           "stay": "Nesta Danang",
           "days": [
             {
@@ -415,6 +464,16 @@
         "daNang": {
           "name": "Đà Nẵng",
           "mood": "Khí trời Bà Nà, rồi một ngày dài bên biển.",
+          "highlights": [
+            {
+              "title": "Cáp treo Bà Nà Hills",
+              "lines": [
+                "Lướt trên mây với tuyến cáp treo ngắm cảnh",
+                "Dạo bước trên Cầu Vàng nổi tiếng thế giới giữa đôi bàn tay đá khổng lồ",
+                "Ngắm cảnh núi non hùng vĩ"
+              ]
+            }
+          ],
           "stay": "Nesta Danang",
           "days": [
             {
@@ -430,6 +489,7 @@
         "saigon": {
           "name": "Sài Gòn",
           "mood": "Buổi tối cuối cùng ở thành phố, rồi về nhà.",
+          "highlights": [],
           "stay": "T-Ritz Saigon",
           "days": [
             {

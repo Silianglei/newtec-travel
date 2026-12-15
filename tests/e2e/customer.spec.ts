@@ -74,10 +74,18 @@ test.describe("customer experience", () => {
     await expect(page.getByText("your Vietnam visa").first()).toBeVisible();
     await expect(page.getByText("Not included")).toHaveCount(0);
 
-    // The journey is read by scrolling: each place has its own chapter and days.
+    // The journey opens with the route, then is read by scrolling: each place
+    // has its own chapter, what it will feel like, and its days.
+    await expect(
+      page.getByRole("heading", { level: 2, name: "An unforgettable luxury experience" })
+    ).toBeVisible();
+    await expect(page.getByText("Ho Chi Minh City – Phu Quoc – Hanoi")).toBeVisible();
     const daNang = page.getByRole("heading", { level: 3, name: "Da Nang" });
     await daNang.scrollIntoViewIfNeeded();
     await expect(daNang).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 4, name: "Ba Na Hills Cable Car" })
+    ).toBeVisible();
     await expect(
       page.getByText("Ba Na Hills, the Golden Bridge and Linh Ung Pagoda")
     ).toBeVisible();

@@ -162,10 +162,14 @@ export default async function TourPage({ params }: { params: Params }) {
 
         <section>
           <div className="shell tour-reveal pb-20 pt-4 text-center sm:pb-28">
-            <p className="tour-eyebrow is-centered">{t("journeyEyebrow")}</p>
-            <h2 className="font-display mt-6 text-[clamp(2.6rem,5vw,4rem)] leading-[1.02]">
-              {t("journeyTitle")}
+            <p className="tour-eyebrow is-centered">{t(`${tour.key}.journeyEyebrow`)}</p>
+            <h2 className="font-display mx-auto mt-6 max-w-[18ch] text-[clamp(2.6rem,5vw,4rem)] leading-[1.02]">
+              {t(`${tour.key}.journeyTitle`)}
             </h2>
+            <p className="font-display mt-5 text-xl italic text-[color:var(--ink-soft)] sm:text-[1.4rem]">
+              {t(`${tour.key}.journeySubtitle`)}
+            </p>
+            <p className="tour-route mx-auto mt-8 max-w-3xl">{t(`${tour.key}.route`)}</p>
           </div>
           {/* Edge to edge: each place fills the screen. */}
           <JourneyStory tour={tour} />

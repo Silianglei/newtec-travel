@@ -7,6 +7,17 @@ import { TourPhoto } from "@/components/tours/tour-photo";
 
 type DayLine = { day: string; text: string };
 
+/** One experience at a place, said the way it will feel: a name and a few short lines. */
+type Highlight = { title: string; lines: string[] };
+
+/*
+ * The width, and the height of the page's own box, which stays put while a
+ * phone's address bar shows and hides (unlike `innerHeight`).
+ */
+function screenSize(): string {
+  return `${window.innerWidth}x${document.documentElement.clientHeight}`;
+}
+
 /**
  * The itinerary as a sequence of full-screen scenes, one per place. Each scene
  * is pinned under the header and the next slides up over it, so the journey
@@ -21,6 +32,43 @@ export function JourneyStory({ tour }: { tour: Tour }) {
   const t = useTranslations("Tours");
   const rootRef = useRef<HTMLDivElement>(null);
   const total = tour.chapters.length;
+
+  /*
+   * A scene is pinned only while all of its words fit on the screen: one with
+   * more to say than a short phone can hold would otherwise lose its top under
+   * the header, so it is marked to scroll instead. Measured again once the
+   * fonts have loaded and whenever the screen really changes size.
+   */
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const scenes = [...root.querySelectorAll<HTMLElement>(".tour-scene")];
+    let live = true;
+    let measuredFor = "";
+    const fit = () => {
+      if (!live) return;
+      measuredFor = screenSize();
+      for (const scene of scenes) scene.classList.remove("is-tall");
+      const tall = scenes.filter((scene) => {
+        const body = scene.querySelector<HTMLElement>(".tour-scene-body");
+        return body !== null && body.offsetHeight > scene.clientHeight;
+      });
+      for (const scene of tall) scene.classList.add("is-tall");
+    };
+    // A phone fires resize as its address bar slides in and out while the page
+    // scrolls. That moves neither the width nor the small-screen height the
+    // scenes are sized by, so it is not a reason to measure again mid-scroll.
+    const onResize = () => {
+      if (screenSize() !== measuredFor) fit();
+    };
+    fit();
+    void document.fonts.ready.then(fit);
+    window.addEventListener("resize", onResize);
+    return () => {
+      live = false;
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -54,6 +102,7 @@ export function JourneyStory({ tour }: { tour: Tour }) {
     <div className="tour-journey" ref={rootRef}>
       {tour.chapters.map((chapter, index) => {
         const days = t.raw(`${tour.key}.chapters.${chapter.key}.days`) as DayLine[];
+        const highlights = t.raw(`${tour.key}.chapters.${chapter.key}.highlights`) as Highlight[];
         const range =
           chapter.firstDay === chapter.lastDay
             ? t("dayLabel", { day: chapter.firstDay })
@@ -81,6 +130,26 @@ export function JourneyStory({ tour }: { tour: Tour }) {
                 <p className="tour-scene-mood tour-scene-line mt-4" style={line()}>
                   {t(`${tour.key}.chapters.${chapter.key}.mood`)}
                 </p>
+                {highlights.length > 0 ? (
+                  <div className="tour-scene-highlights">
+                    {highlights.map((highlight) => (
+                      <div
+                        className="tour-scene-highlight tour-scene-line"
+                        key={highlight.title}
+                        style={line()}
+                      >
+                        <h4 className="font-display tour-scene-highlight-title">
+                          {highlight.title}
+                        </h4>
+                        <ul>
+                          {highlight.lines.map((text) => (
+                            <li key={text}>{text}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
                 <ol className="tour-scene-days mt-7">
                   {days.map((day) => (
                     <li className="tour-scene-line" key={day.day} style={line()}>
