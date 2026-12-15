@@ -17,8 +17,7 @@ export function tourPhotoSources(): string[] {
   for (const tour of TOUR_LIST) {
     sources.add(tour.heroImage);
     sources.add(tour.closingImage);
-    sources.add(tour.cabinImages.economy);
-    sources.add(tour.cabinImages.business);
+    for (const image of Object.values(tour.cabinImages)) sources.add(image);
     for (const chapter of tour.chapters) sources.add(chapter.image);
   }
   return [...sources];

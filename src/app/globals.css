@@ -752,8 +752,10 @@
   }
 
   /*
-   * Economy or Business: two words with a gold rule that slides beneath the
-   * one chosen, over two photographs that crossfade.
+   * Economy, Premium Economy or Business: the cabin names with a gold rule
+   * that slides beneath the one chosen, over photographs that crossfade. The
+   * names differ in length, so the rule's place and width are measured from
+   * the chosen name (--pill-x, --pill-w) rather than assumed.
    */
   .tour-cabin-photo {
     transition:
@@ -766,8 +768,9 @@
   }
   .tour-segment {
     position: relative;
-    display: inline-grid;
-    grid-template-columns: 1fr 1fr;
+    display: inline-flex;
+    max-width: 100%;
+    align-items: flex-end;
     gap: 36px;
     padding-bottom: 12px;
   }
@@ -785,13 +788,20 @@
     bottom: 0;
     left: 0;
     z-index: 1;
-    width: calc(50% - 18px);
+    width: var(--pill-w, 0px);
     height: 1px;
     background: var(--tour-gold);
-    transition: transform 900ms var(--tour-lux);
+    transform: translateX(var(--pill-x, 0px));
   }
-  .tour-segment.is-second .tour-segment-pill {
-    transform: translateX(calc(100% + 36px));
+  .tour-segment[data-placed] .tour-segment-pill {
+    transition:
+      transform 900ms var(--tour-lux),
+      width 900ms var(--tour-lux);
+  }
+  @media (max-width: 640px) {
+    .tour-segment {
+      gap: 22px;
+    }
   }
   .tour-segment > button {
     position: relative;
@@ -807,6 +817,21 @@
   }
   .tour-segment > button[aria-pressed="true"] {
     color: #ffffff;
+  }
+  /* The flight the whole package is built around, said once and quietly. */
+  .tour-flight {
+    display: flex;
+    max-width: 40rem;
+    align-items: flex-start;
+    gap: 10px;
+    color: rgb(255 255 255 / 82%);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .tour-flight svg {
+    flex: none;
+    margin-top: 3px;
+    color: var(--tour-gold);
   }
   .tour-swap {
     position: absolute;
@@ -846,9 +871,24 @@
     border-radius: 999px;
     background: var(--ivory);
   }
+  .tour-segment-light.is-three {
+    grid-template-columns: repeat(3, 1fr);
+    border-radius: 18px;
+  }
   .tour-segment-light label {
     display: block;
     cursor: pointer;
+  }
+  .tour-segment-light.is-three label,
+  .tour-segment-light.is-three span {
+    height: 100%;
+  }
+  .tour-segment-light.is-three span {
+    display: grid;
+    place-items: center;
+    padding: 9px 6px;
+    border-radius: 13px;
+    line-height: 1.25;
   }
   .tour-segment-light span {
     display: block;
@@ -944,34 +984,6 @@
     .tour-sheet[open]::backdrop {
       background: rgb(9 23 43 / 0%);
     }
-  }
-  .tour-switch {
-    position: relative;
-    width: 50px;
-    height: 30px;
-    flex-shrink: 0;
-    border-radius: 99px;
-    background: #cfd8e5;
-    cursor: pointer;
-    transition: background-color 400ms var(--tour-ease);
-  }
-  .tour-switch::after {
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 24px;
-    height: 24px;
-    border-radius: 99px;
-    background: #ffffff;
-    box-shadow: 0 2px 6px rgb(0 0 0 / 20%);
-    content: "";
-    transition: transform 400ms var(--tour-ease);
-  }
-  .tour-switch[aria-checked="true"] {
-    background: var(--tour-gold);
-  }
-  .tour-switch[aria-checked="true"]::after {
-    transform: translateX(20px);
   }
   .tour-check {
     width: 16px;

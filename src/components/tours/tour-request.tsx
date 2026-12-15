@@ -14,14 +14,14 @@ import { useLocale, useTranslations } from "next-intl";
 import { apiRequest, mutationHeaders } from "@/components/customer/api";
 import { useRouter } from "@/i18n/navigation";
 import type { ContactMethod } from "@/shared/contracts/inquiry";
-import { TOURS, type TourSlug } from "@/shared/tours";
+import { TOUR_CABINS, TOURS, type TourCabin, type TourSlug } from "@/shared/tours";
 import { cn } from "@/shared/utils";
 
 type TourRequestContextValue = {
   open: () => void;
-  /** Shared with the cabin toggle on the page, so choosing Business there carries into the form. */
-  business: boolean;
-  setBusiness: (business: boolean) => void;
+  /** Shared with the cabin toggle on the page, so the cabin chosen there carries into the form. */
+  cabin: TourCabin;
+  setCabin: (cabin: TourCabin) => void;
 };
 
 const TourRequestContext = createContext<TourRequestContextValue | null>(null);
@@ -58,6 +58,13 @@ const EMPTY: FormState = {
   partyDataAuthority: false
 };
 
+/** Each cabin's name, as a message key under `Tours`; the cabin toggle uses the same words. */
+export const CABIN_LABEL_KEYS = {
+  ECONOMY: "economy",
+  PREMIUM_ECONOMY: "premiumEconomy",
+  BUSINESS: "business"
+} as const satisfies Record<TourCabin, string>;
+
 const MAX_PARTY = 9;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -76,7 +83,7 @@ export function TourRequestProvider({ slug, children }: { slug: TourSlug; childr
   const locale = useLocale();
   const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [business, setBusiness] = useState(false);
+  const [cabin, setCabin] = useState<TourCabin>("ECONOMY");
   const [form, setForm] = useState<FormState>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
   const [submitError, setSubmitError] = useState("");
@@ -144,7 +151,7 @@ export function TourRequestProvider({ slug, children }: { slug: TourSlug; childr
           departureDate: tour.departureDate,
           returnDate: tour.returnDate,
           flexibility: "EXACT",
-          cabinPreference: business ? "BUSINESS" : "ECONOMY",
+          cabinPreference: cabin,
           travelers: { adults: form.adults, children: form.children, infants: 0 },
           tour: tour.slug,
           contact: {
@@ -183,7 +190,7 @@ export function TourRequestProvider({ slug, children }: { slug: TourSlug; childr
   const party = form.adults + form.children;
 
   return (
-    <TourRequestContext.Provider value={{ open, business, setBusiness }}>
+    <TourRequestContext.Provider value={{ open, cabin, setCabin }}>
       {children}
       <dialog
         aria-labelledby="tour-request-title"
@@ -319,20 +326,29 @@ export function TourRequestProvider({ slug, children }: { slug: TourSlug; childr
                   onChange={(value) => update("children", value)}
                   value={form.children}
                 />
-                <div className="flex items-center justify-between rounded-[14px] bg-[var(--ivory)] px-4 py-3 sm:col-span-2">
-                  <span className="text-sm font-semibold" id="tour-business-label">
-                    {t("form.business")}
-                  </span>
-                  <button
-                    aria-checked={business}
-                    aria-labelledby="tour-business-label"
-                    className="tour-switch"
-                    onClick={() => setBusiness(!business)}
-                    role="switch"
-                    type="button"
-                  />
-                </div>
               </div>
+
+              {/* Economy is the price on the page; the other two are quoted by hand. */}
+              <fieldset className="mt-4">
+                <legend className="mb-2 text-xs font-semibold text-[color:var(--ink-soft)]">
+                  {t("form.cabin")}
+                </legend>
+                <div className="tour-segment-light is-three">
+                  {TOUR_CABINS.map((option) => (
+                    <label key={option}>
+                      <input
+                        checked={cabin === option}
+                        className="sr-only"
+                        name="cabin"
+                        onChange={() => setCabin(option)}
+                        type="radio"
+                        value={option}
+                      />
+                      <span>{t(CABIN_LABEL_KEYS[option])}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
 
               <div className="mt-4 grid gap-2.5">
                 <Consent
