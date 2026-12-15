@@ -445,6 +445,16 @@
     color: var(--tour-gold);
   }
 
+  /* The cities in the order the trip reaches them, as one quiet line. */
+  .tour-route {
+    color: var(--ink-soft);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    line-height: 2;
+    text-transform: uppercase;
+  }
+
   /*
    * "Everything included": one sentence, with each thing it covers given a
    * fine gold underline that draws in as the sentence scrolls into view.
@@ -523,6 +533,43 @@
     font-size: clamp(1.1rem, 1.6vw, 1.35rem);
     font-style: italic;
   }
+  /*
+   * What a place will feel like: each experience is a name and a few short
+   * lines beside a fine gold rule. Two at one place sit side by side where
+   * there is room, so the scene stays short enough to pin.
+   */
+  .tour-scene-highlights {
+    display: grid;
+    max-width: 44rem;
+    gap: 14px 32px;
+    margin-top: 24px;
+  }
+  @media (min-width: 768px) {
+    .tour-scene-highlights {
+      grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    }
+  }
+  .tour-scene-highlight {
+    padding-left: 16px;
+    border-left: 1px solid var(--tour-gold);
+  }
+  .tour-scene-highlight-title {
+    color: #ffffff;
+    font-size: clamp(1.12rem, 1.5vw, 1.32rem);
+    line-height: 1.2;
+  }
+  .tour-scene-highlight ul {
+    display: grid;
+    gap: 2px;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tour-scene-highlight li {
+    color: rgb(255 255 255 / 82%);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
   .tour-scene-days {
     display: grid;
     max-width: 36rem;
@@ -594,6 +641,12 @@
     .tour-scene-days li {
       padding: 8px 0;
     }
+    .tour-scene-highlights {
+      margin-top: 18px;
+    }
+    .tour-scene-highlight li {
+      line-height: 1.45;
+    }
   }
   /*
    * Too short to pin a whole scene (a laptop with a lot of browser around it,
@@ -612,7 +665,40 @@
       display: none;
     }
   }
+  /*
+   * One scene with more to say than this screen can hold (marked by the
+   * journey once it has measured it): pinning it would cut off its top, so it
+   * scrolls like the rest of the page, and the pause after it goes too.
+   */
+  .tour-scene.is-tall {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: calc(100svh - 4rem);
+    padding-top: 5rem;
+  }
+  .tour-scene.is-tall + .tour-scene-pause {
+    display: none;
+  }
   @media (max-width: 640px) {
+    .tour-scene-highlights {
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .tour-scene-highlight {
+      padding-left: 14px;
+    }
+    .tour-scene-highlight-title {
+      font-size: 1.05rem;
+    }
+    .tour-scene-highlight ul {
+      margin-top: 4px;
+      gap: 1px;
+    }
+    .tour-scene-highlight li {
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
     .tour-scene-shade {
       background: linear-gradient(
         0deg,

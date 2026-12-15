@@ -281,8 +281,6 @@
     "openLabel": "See the {name} journey",
     "back": "All journeys",
     "request": "Request this tour",
-    "journeyEyebrow": "The journey",
-    "journeyTitle": "Fourteen days, at an easy pace",
     "dayLabel": "Day {day}",
     "starsLabel": "{count, plural, =4 {Four-star} =5 {Five-star} other {#-star}}",
     "close": "Close",
@@ -340,10 +338,23 @@
       ],
       "included": "<hl>Round-trip flights</hl> from San Francisco and <hl>every flight inside Vietnam</hl>. <hl>Eleven nights</hl> in four and five star hotels, one of them aboard a <hl>Ha Long Bay cruise</hl>. <hl>Every transfer</hl>, <hl>every meal</hl>, <hl>every guided tour and entry ticket</hl>, and <hl>your Vietnam visa</hl>.",
       "includedCloser": "Nothing to book and nothing to add up. You simply enjoy Vietnam, beautifully and in comfort.",
+      "journeyEyebrow": "Top Vietnam Destinations",
+      "journeyTitle": "An unforgettable luxury experience",
+      "journeySubtitle": "Enjoy a premium travel experience",
+      "route": "Ho Chi Minh City – Phu Quoc – Hanoi – Ninh Binh – Ha Long – Hoi An – Da Nang",
       "chapters": {
         "phuQuoc": {
           "name": "Phu Quoc",
           "mood": "Sunset towns, quiet coves and a cable car over the sea.",
+          "highlights": [
+            {
+              "title": "Phu Quoc Island Boat Ride",
+              "lines": [
+                "Island hopping by boat around Phu Quoc",
+                "Enjoy the island's stunning scenery"
+              ]
+            }
+          ],
           "stay": "Wyndham Garden Grandworld",
           "days": [
             {
@@ -367,6 +378,15 @@
         "hanoi": {
           "name": "Hanoi",
           "mood": "A thousand years of history, at the pace of a cyclo.",
+          "highlights": [
+            {
+              "title": "Traditional Vietnamese Cyclo Ride",
+              "lines": [
+                "Explore the city at night by cyclo",
+                "Enjoy an unforgettable experience from a front-row seat"
+              ]
+            }
+          ],
           "stay": "May De Ville Corner Hotel",
           "days": [
             {
@@ -378,6 +398,15 @@
         "ninhBinh": {
           "name": "Ninh Binh",
           "mood": "Limestone peaks reflected in still water.",
+          "highlights": [
+            {
+              "title": "Trang An Boat Ride",
+              "lines": [
+                "Take a scenic boat ride through emerald waters",
+                "Explore caves and majestic mountains"
+              ]
+            }
+          ],
           "stay": "The Reed Ninh Binh",
           "days": [
             {
@@ -389,6 +418,15 @@
         "haLong": {
           "name": "Ha Long Bay",
           "mood": "A night on the water among two thousand islands.",
+          "highlights": [
+            {
+              "title": "Ha Long Bay Cruise",
+              "lines": [
+                "Spend an unforgettable night aboard the five-star Ambassador Cruise",
+                "Savor a romantic dinner and a tranquil evening on the bay"
+              ]
+            }
+          ],
           "stay": "Ambassador Cruise",
           "days": [
             {
@@ -404,6 +442,23 @@
         "hoiAn": {
           "name": "Hoi An",
           "mood": "Lantern light on the river, in a town that time forgot.",
+          "highlights": [
+            {
+              "title": "Coconut Village Basket Boat Ride",
+              "lines": [
+                "Paddle through the scenic water coconut forest",
+                "Enjoy a lively, fun ride in a traditional round basket boat"
+              ]
+            },
+            {
+              "title": "Da Nang & Hoi An Ancient Town",
+              "lines": [
+                "Explore the scenic caves and panoramic views of the Marble Mountains",
+                "Wander through the enchanting, lantern-lit streets of Hoi An",
+                "Savor authentic local street food and riverside night views"
+              ]
+            }
+          ],
           "stay": "Nesta Danang",
           "days": [
             {
@@ -415,6 +470,16 @@
         "daNang": {
           "name": "Da Nang",
           "mood": "Mountain air at Ba Na, then a long day on the beach.",
+          "highlights": [
+            {
+              "title": "Ba Na Hills Cable Car",
+              "lines": [
+                "Glide above the clouds on a scenic cable car ride",
+                "Stroll along the world-famous walkway cradled by giant stone hands",
+                "Enjoy breathtaking mountain scenery"
+              ]
+            }
+          ],
           "stay": "Nesta Danang",
           "days": [
             {
@@ -430,6 +495,7 @@
         "saigon": {
           "name": "Saigon",
           "mood": "One last evening in the city, then home.",
+          "highlights": [],
           "stay": "T-Ritz Saigon",
           "days": [
             {
