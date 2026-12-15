@@ -90,9 +90,19 @@ test.describe("customer experience", () => {
       page.getByText("Ba Na Hills, the Golden Bridge and Linh Ung Pagoda")
     ).toBeVisible();
 
+    // The flight is named, and the cabin chosen on the page carries into the form.
+    await expect(
+      page.getByText("Fly nonstop between San Francisco and Ho Chi Minh City")
+    ).toBeVisible();
+    const premium = page.getByRole("button", { name: "Premium Economy" });
+    await premium.scrollIntoViewIfNeeded();
+    await premium.click();
+    await expect(premium).toHaveAttribute("aria-pressed", "true");
+
     await page.getByRole("button", { name: "Request this tour" }).first().click();
     const form = page.getByRole("dialog", { name: "Request this tour" });
     await expect(form).toBeVisible();
+    await expect(form.getByRole("radio", { name: "Premium Economy" })).toBeChecked();
 
     // Nothing goes out until the required fields and both consents are there.
     await form.getByRole("button", { name: "Send request" }).click();
@@ -102,7 +112,8 @@ test.describe("customer experience", () => {
     await form.getByLabel("Last name").fill("Nguyen");
     await form.getByLabel("Phone", { exact: true }).fill("(415) 555-0142");
     await form.getByLabel("Email", { exact: true }).fill("ana.tour@example.test");
-    await form.getByRole("switch", { name: "Quote Business Class" }).click();
+    await form.getByText("Business", { exact: true }).click();
+    await expect(form.getByRole("radio", { name: "Business" })).toBeChecked();
     await form.getByLabel(/service messages about this request/).check();
     await form.getByLabel(/authorized to provide trip details/).check();
     await form.getByRole("button", { name: "Send request" }).click();

@@ -1,7 +1,7 @@
 /*
  * The packaged tours the agency sells. Each one is a fixed departure: the dates,
  * the flights, the hotels and the price are set by the agency, and the customer
- * only says who is coming and whether they want Business Class quoted. Words a
+ * only says who is coming and which cabin they want quoted. Words a
  * customer reads live in the message files under `Tours.<key>`; this file holds
  * what code needs to reason about: dates, the route the contract checks, the
  * price, and which photograph goes where.
@@ -9,6 +9,15 @@
 
 export const TOUR_SLUGS = ["vietnam-classic-discovery"] as const;
 export type TourSlug = (typeof TOUR_SLUGS)[number];
+
+/*
+ * The cabins a tour can be quoted in, cheapest first. Economy is the price on
+ * the page; the others are quoted by hand. Each is a cabin the inquiry
+ * contract already accepts, so the request, the email and the board need
+ * nothing new.
+ */
+export const TOUR_CABINS = ["ECONOMY", "PREMIUM_ECONOMY", "BUSINESS"] as const;
+export type TourCabin = (typeof TOUR_CABINS)[number];
 
 /**
  * One chapter of the journey as the page tells it: a place, the days spent
@@ -42,7 +51,8 @@ export type Tour = {
   returnDate: string;
   heroImage: string;
   closingImage: string;
-  cabinImages: { economy: string; business: string };
+  /** The photograph behind each cabin in the upgrade section. Two cabins may share one. */
+  cabinImages: Record<TourCabin, string>;
   chapters: TourChapter[];
 };
 
@@ -59,8 +69,9 @@ export const TOURS: Record<TourSlug, Tour> = {
     heroImage: "/images/travel/halong-bay-sunset.jpg",
     closingImage: "/images/travel/hoi-an-night.jpg",
     cabinImages: {
-      economy: "/images/tours/ha-long-bay-islands.jpg",
-      business: "/images/tours/golden-gate-purple-sunset.jpg"
+      ECONOMY: "/images/tours/ha-long-bay-islands.jpg",
+      PREMIUM_ECONOMY: "/images/tours/ha-long-bay-islands.jpg",
+      BUSINESS: "/images/tours/golden-gate-purple-sunset.jpg"
     },
     chapters: [
       {
