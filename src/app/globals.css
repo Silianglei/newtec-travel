@@ -287,6 +287,36 @@
     background: rgb(255 255 255 / 26%);
   }
 
+  /*
+   * The departure dates on a photograph: white on a dark, blurred pill, so
+   * they stay readable even over the brightest part of a sunset.
+   */
+  .tour-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 18px 9px 14px;
+    border: 1px solid rgb(255 255 255 / 22%);
+    border-radius: 999px;
+    background: rgb(9 23 43 / 70%);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    backdrop-filter: blur(10px);
+  }
+  .tour-date svg {
+    flex: none;
+    color: var(--tour-gold);
+  }
+  /* On a card, where a narrow phone may wrap it onto two lines. */
+  .tour-date.is-small {
+    gap: 8px;
+    padding: 6px 14px 6px 11px;
+    border-radius: 14px;
+    font-size: 0.88rem;
+  }
+
   .tour-pill {
     display: inline-flex;
     height: 52px;
