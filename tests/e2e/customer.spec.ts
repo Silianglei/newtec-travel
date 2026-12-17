@@ -64,6 +64,8 @@ test.describe("customer experience", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: "Vietnam Classic Discovery" })
     ).toBeVisible();
+    // The departure dates are right under the name, not a label over the sky.
+    await expect(page.getByText("April 1 to 14, 2027 · 14 days").first()).toBeVisible();
     await expect(page.getByText("$4,200").first()).toBeVisible();
     await expect(page.getByText("Per person, all-inclusive").first()).toBeVisible();
 

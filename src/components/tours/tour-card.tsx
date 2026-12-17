@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CalendarDays } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { TransitionLink } from "@/components/shared/view-transitions";
 import { formatUsd, tourPhotoTransition, tourTitleTransition } from "@/components/tours/format";
@@ -30,9 +30,6 @@ export async function TourCard({ tour, priority = false }: { tour: Tour; priorit
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_35%,rgb(9_23_43/82%))]"
       />
-      <span className="tour-glass absolute left-5 top-5 rounded-full px-4 py-2 text-[0.8rem] font-semibold sm:left-7 sm:top-7">
-        {t(`${tour.key}.badge`)}
-      </span>
       <span className="absolute right-5 top-5 rounded-full bg-[var(--paper)] px-4 py-2 text-[0.82rem] text-[color:var(--ink)] sm:right-7 sm:top-7">
         <span className="font-display text-lg">{formatUsd(tour.priceUsd)}</span> {t("allInclusive")}
       </span>
@@ -44,6 +41,12 @@ export async function TourCard({ tour, priority = false }: { tour: Tour; priorit
           >
             {name}
           </h2>
+          {/* The full dates, on the dark end of the photograph where they
+              can be read, rather than as a small badge over the sky. */}
+          <p className="tour-date is-small mt-4">
+            <CalendarDays aria-hidden="true" size={16} strokeWidth={1.8} />
+            {t(`${tour.key}.dates`)}
+          </p>
           <p className="mt-3 text-white/80">{t(`${tour.key}.summary`)}</p>
         </div>
         <span

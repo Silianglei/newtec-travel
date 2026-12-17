@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays } from "lucide-react";
 import { routing } from "@/i18n/routing";
 import { TransitionLink } from "@/components/shared/view-transitions";
 import { CabinToggle } from "@/components/tours/cabin-toggle";
@@ -97,18 +97,20 @@ export default async function TourPage({ params }: { params: Params }) {
           </div>
           <div className="shell flex flex-wrap items-end justify-between gap-x-10 gap-y-8 pb-16 pt-32 sm:pb-20">
             <div>
-              <p
-                className="tour-enter tour-eyebrow on-dark"
-                style={{ "--d": "0.15s" } as CSSProperties}
-              >
-                {t(`${tour.key}.dates`)}
-              </p>
               <h1
-                className="font-display mt-4 w-fit max-w-[14ch] text-[clamp(3rem,6.4vw,5.6rem)] leading-[0.98]"
+                className="font-display w-fit max-w-[14ch] text-[clamp(3rem,6.4vw,5.6rem)] leading-[0.98]"
                 style={{ viewTransitionName: tourTitleTransition(tour) }}
               >
                 {name}
               </h1>
+              {/* The dates are what a customer checks first, so they sit
+                  under the name on a dark pill of their own, readable over
+                  any part of the photograph, rather than as a small label
+                  over the sky. */}
+              <p className="tour-enter tour-date mt-6" style={{ "--d": "0.15s" } as CSSProperties}>
+                <CalendarDays aria-hidden="true" size={18} strokeWidth={1.8} />
+                {t(`${tour.key}.dates`)}
+              </p>
               <p
                 className="tour-enter font-display mt-5 text-xl italic text-white/90 sm:text-[1.4rem]"
                 style={{ "--d": "0.3s" } as CSSProperties}
