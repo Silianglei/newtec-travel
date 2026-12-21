@@ -71,7 +71,7 @@ export default async function TourPage({ params }: { params: Params }) {
             and the title are the same elements the listing card showed,
             morphed into place. */}
         <section
-          className="relative isolate flex min-h-[calc(100svh-4rem-1px)] items-end overflow-hidden bg-[var(--tour-night)] text-white"
+          className="relative isolate flex min-h-[calc(100svh-4rem-1px-var(--language-bar))] items-end overflow-hidden bg-[var(--tour-night)] text-white"
           id={HERO_ID}
         >
           <TourPhoto

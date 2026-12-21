@@ -25,7 +25,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           that acts on it sit straight on top of it, and nothing else. */}
       {/* 4rem of sticky header plus its hairline border: subtract both, or the
           strip at the foot of this section lands one pixel past the fold. */}
-      <section className="relative isolate flex min-h-[calc(100svh-4rem-1px)] flex-col overflow-hidden">
+      <section className="relative isolate flex min-h-[calc(100svh-4rem-1px-var(--language-bar))] flex-col overflow-hidden">
         <Image
           alt="A beachfront resort on Bãi Kem, Phú Quốc, seen from above with swimmers in the turquoise shallows"
           className="-z-20 object-cover object-[62%_50%]"
