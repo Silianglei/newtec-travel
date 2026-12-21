@@ -201,6 +201,16 @@ test.describe("customer experience", () => {
     );
   });
 
+  test("the header fits the narrowest phones", async ({ page }) => {
+    // An older iPhone SE, or a newer iPhone with its display zoomed for reading.
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.goto("/vi");
+
+    await expect(page.getByRole("banner").locator("summary")).toBeInViewport({ ratio: 1 });
+    // Nothing else may push the page wider than the screen either.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  });
+
   test("Vietnamese locale provides a translated checkout", async ({ page }) => {
     await page.goto(`/vi/request?${seeded.search}&offerRef=${seeded.offerRef}`);
     await page.locator("form[data-hydrated='true']").waitFor();

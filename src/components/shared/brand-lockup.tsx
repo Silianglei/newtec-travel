@@ -57,12 +57,14 @@ export function BrandLockup({
   return (
     <span
       aria-label={COMPANY.name}
-      className={cn("inline-flex items-center gap-3", className)}
+      className={cn("inline-flex items-center gap-3 max-[360px]:gap-2", className)}
       role="img"
     >
       {/* On the card the airliner towers over the wordmark. A horizontal lockup
           cannot carry that, so it keeps the taller of the two heights. */}
-      <PlaneMark className={compact ? "h-12 w-auto" : "h-[72px] w-auto"} />
+      <PlaneMark
+        className={compact ? "h-12 w-auto max-[360px]:h-11" : "h-[72px] w-auto max-[360px]:h-16"}
+      />
       {/*
        * The agency's name is all four words, so the header carries the subline
        * too rather than reading as a company called NEWTEC. That costs height:
@@ -71,13 +73,25 @@ export function BrandLockup({
        * leaves the panel around 31px, just clear of the roughly 30px where the
        * speed rules stop resolving, and the whole lockup still sits inside the
        * header's 64px row.
+       *
+       * Under 360px, an older iPhone SE or a newer one with its display zoomed,
+       * the lockup at that size pushes the menu button off the screen, and the
+       * footer's is wider than the page. There both give up a tenth of their
+       * height, and a little of the speed rules' edge, so that everything fits.
        */}
-      <Wordmark className={compact ? "h-[46px] w-auto" : "h-14 w-auto"} stock={stock} />
+      <Wordmark
+        className={
+          compact ? "h-[46px] w-auto max-[360px]:h-[42px]" : "h-14 w-auto max-[360px]:h-[49px]"
+        }
+        stock={stock}
+      />
       {/* Closing the lockup where the plane opens it: the name sits between the
           aircraft and the country, which is the whole of what the agency does.
           It takes the plane's height rather than the wordmark's, so the two
           ends of the lockup carry the same weight. */}
-      <VietnamMark className={compact ? "h-12 w-auto" : "h-[72px] w-auto"} />
+      <VietnamMark
+        className={compact ? "h-12 w-auto max-[360px]:h-11" : "h-[72px] w-auto max-[360px]:h-16"}
+      />
     </span>
   );
 }
