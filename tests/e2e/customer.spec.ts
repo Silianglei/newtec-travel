@@ -182,6 +182,25 @@ test.describe("customer experience", () => {
     await expect(page.getByText("Enter a phone number I can call.")).toBeVisible();
   });
 
+  test("Vietnamese is on screen and one tap away, on the same page", async ({ page }) => {
+    const query = "origin=LAX&destination=HAN&tripType=ONE_WAY&adults=2";
+    await page.goto(`/en/flights?${query}`);
+
+    // Named in Vietnamese and visible without opening the menu, on a phone too:
+    // the reader who needs it cannot read anything that would lead them to it.
+    const vietnamese = page.getByRole("link", { name: "Tiếng Việt" });
+    await expect(vietnamese).toBeInViewport();
+    await expect(vietnamese).toHaveAttribute("href", `/vi/flights?${query}`);
+    await vietnamese.click();
+
+    await expect(page).toHaveURL(`/vi/flights?${query}`);
+    await expect(page.locator("html")).toHaveAttribute("lang", "vi");
+    await expect(page.getByRole("link", { name: "English" })).toHaveAttribute(
+      "href",
+      `/en/flights?${query}`
+    );
+  });
+
   test("Vietnamese locale provides a translated checkout", async ({ page }) => {
     await page.goto(`/vi/request?${seeded.search}&offerRef=${seeded.offerRef}`);
     await page.locator("form[data-hydrated='true']").waitFor();
