@@ -275,6 +275,26 @@ test.describe("customer experience", () => {
     await expect(page).toHaveURL(/\/admin\/login$/);
   });
 
+  test("a password filled in before the page is ready still signs in", async ({ page }) => {
+    // Hold the page's scripts back until the field is full, the way a password
+    // manager beats a slow connection.
+    let releaseScripts = () => {};
+    const scriptsReleased = new Promise<void>((resolve) => (releaseScripts = resolve));
+    await page.route("**/_next/static/**/*.js*", async (route) => {
+      await scriptsReleased;
+      await route.continue();
+    });
+
+    await page.goto("/admin/login", { waitUntil: "commit" });
+    await page.getByLabel("Password").fill(ADMIN_PASSWORD);
+    // Nothing may submit yet: the browser's own submit would put it in the URL.
+    await expect(page.getByRole("button", { name: "Sign in" })).toBeDisabled();
+    releaseScripts();
+
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page).toHaveURL(/\/admin$/);
+  });
+
   test("staff signs in and sees submitted requests on the board", async ({ page }) => {
     await pickFirstFlight(page, seeded);
     const reference = await submitCheckout(page, "Boardlist");

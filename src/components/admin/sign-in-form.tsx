@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ADMIN_BOARD_PATH, ADMIN_SESSION_PATH } from "@/shared/admin-routes";
 
@@ -9,6 +9,18 @@ export function SignInForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const passwordRef = useRef<HTMLInputElement>(null);
+
+  /*
+   * A password manager, or a quick typist on a slow connection, can fill the
+   * field before React is listening. React never hears about that text, so
+   * without this the field looks full while the button stays disabled for good.
+   * The button is still disabled until then on purpose: a submit before React
+   * is ready would be the browser's own, which puts the password in the URL.
+   */
+  useEffect(() => {
+    if (passwordRef.current) setPassword(passwordRef.current.value);
+  }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -54,6 +66,7 @@ export function SignInForm() {
           Password
         </label>
         <input
+          ref={passwordRef}
           id="admin-password"
           name="password"
           type="password"
